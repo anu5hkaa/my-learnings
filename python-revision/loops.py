@@ -82,3 +82,20 @@ def triangle(rows):
             line+= "*"
         print(line)
 triangle(6)
+#zip(: compare predictions with the true labels and return the fraction that are correct.
+def accuracy(predictions, labels):
+    correct = 0                                   # how many we got right
+    for pred, true in zip(predictions, labels):   # take one pair at a time
+        if pred == true:                          # does the guess match?
+            correct = correct + 1
+    return correct / len(labels)                  # right answers / total
+
+print(accuracy([1, 0, 1, 1, 0], [1, 0, 0, 1, 1]))   # 0.6
+ #
+def biggest(nums):
+    big=nums[0]
+    for n in nums:
+        if n > big:
+            big=n
+    return big
+print(biggest([3,4,5,6,7,19]))
